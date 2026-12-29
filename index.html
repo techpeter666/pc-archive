@@ -1823,8 +1823,8 @@
           const isChanged = s.status === 'upgraded' || s.status === 'added';
           const badgeText = s.status === 'upgraded' ? '↑ 升級' : s.status === 'added' ? '+ 新增' : '';
           const rowBorder = isChanged
-            ? 'border-l-2 border-l-accent pl-3.5 bg-surface/60'
-            : 'border-l-2 border-l-transparent pl-3.5';
+            ? 'border-l-2 border-l-accent pl-3.5 pr-3.5 bg-surface/60'
+            : 'border-l-2 border-l-transparent pl-3.5 pr-3.5';
           const textTone = isChanged ? 'text-ink font-medium' : 'text-muted';
           const priceHtml = s.price
             ? `<span class="font-mono text-[11px] tabular-nums ${isChanged ? 'text-accent' : 'text-muted'}">${s.price}</span>`
