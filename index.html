@@ -153,6 +153,13 @@
         color: #FFFFFF;
       }
     }
+
+    /* 手機／觸控裝置點擊 Back to Top 按鈕時的即時工業橘反饋 */
+    #back-to-top-btn.is-pressed {
+      background-color: #D94E28;
+      border-color: #D94E28;
+      color: #FFFFFF;
+    }
   </style>
 </head>
 <body class="selection:bg-accent selection:text-white overflow-x-hidden">
@@ -1689,6 +1696,13 @@
       el.classList.add('panel-enter');
     }
 
+    // 僅針對容器進行橫向置中捲動，避免 scrollIntoView() 牽動整個網頁垂直捲軸
+    function scrollTabIntoContainerCenter(container, tab) {
+      if (!container || !tab) return;
+      const targetLeft = tab.offsetLeft - container.clientWidth / 2 + tab.offsetWidth / 2;
+      container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+
     // 動態更新時間軸左右漸層遮罩
     function updateTimelineFades() {
       const { scrollLeft, scrollWidth, clientWidth } = timelineTabsEl;
@@ -1708,6 +1722,7 @@
       const m = FLEET_DATA[machineKey];
 
       // 更新頂部切換標籤樣式
+      const fleetNav = document.querySelector('nav[aria-label="主機切換導覽"]');
       fleetTabs.forEach((btn) => {
         const active = btn.dataset.machine === machineKey;
         btn.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -1719,7 +1734,7 @@
         btn.classList.toggle('hover:text-ink', !active);
         btn.classList.toggle('hover:border-ink', !active);
         if (active) {
-          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          scrollTabIntoContainerCenter(fleetNav, btn);
         }
       });
 
@@ -1828,7 +1843,7 @@
         tab.classList.toggle('text-ink', active);
         tab.classList.toggle('text-muted', !active);
         if (active) {
-          tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          scrollTabIntoContainerCenter(timelineTabsEl, tab);
         }
       });
 
@@ -2047,7 +2062,28 @@
     }
 
     window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+
+    // 觸控按下瞬間給予工業橘反饋，並於放開／短暫延遲後自動復原
+    let pressTimer = null;
+    function flashBackToTopPressed() {
+      clearTimeout(pressTimer);
+      backToTopBtn.classList.add('is-pressed');
+      pressTimer = setTimeout(() => {
+        backToTopBtn.classList.remove('is-pressed');
+      }, 180);
+    }
+
+    backToTopBtn.addEventListener('touchstart', () => {
+      clearTimeout(pressTimer);
+      backToTopBtn.classList.add('is-pressed');
+    }, { passive: true });
+
+    backToTopBtn.addEventListener('touchend', () => {
+      flashBackToTopPressed();
+    }, { passive: true });
+
     backToTopBtn.addEventListener('click', () => {
+      flashBackToTopPressed();
       backToTopBtn.blur();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
