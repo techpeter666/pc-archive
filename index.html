@@ -444,6 +444,16 @@
     </div>
   </footer>
 
+  <!-- 回到頂端懸浮按鈕（捲動後優雅淡入，極簡不干擾視覺） -->
+  <button
+    id="back-to-top-btn"
+    type="button"
+    aria-label="回到頁面頂端"
+    class="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-30 w-10 h-10 flex items-center justify-center bg-paper/95 backdrop-blur-sm border border-ink/80 text-ink hover:bg-accent hover:border-accent hover:text-white rounded-[2px] shadow-sm opacity-0 pointer-events-none translate-y-2 transition-all duration-300 cursor-pointer"
+  >
+    <span class="font-mono text-sm leading-none" aria-hidden="true">↑</span>
+  </button>
+
   <!-- 多主機資料與互動腳本 -->
   <script>
     const FLEET_DATA = {
@@ -2011,8 +2021,25 @@
       btn.addEventListener('click', () => {
         if (btn.dataset.machine !== currentMachineKey) {
           renderMachine(btn.dataset.machine);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
+    });
+
+    // 回到頂端按鈕顯示與平滑捲動控制
+    const backToTopBtn = document.getElementById('back-to-top-btn');
+    function updateBackToTopVisibility() {
+      const show = window.scrollY > 360;
+      backToTopBtn.classList.toggle('opacity-0', !show);
+      backToTopBtn.classList.toggle('pointer-events-none', !show);
+      backToTopBtn.classList.toggle('translate-y-2', !show);
+      backToTopBtn.classList.toggle('opacity-100', show);
+      backToTopBtn.classList.toggle('translate-y-0', show);
+    }
+
+    window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     // 綁定時間軸前後按鈕與鍵盤左右鍵
