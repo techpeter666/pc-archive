@@ -146,23 +146,23 @@
     }
   </style>
 </head>
-<body class="selection:bg-accent selection:text-white">
+<body class="selection:bg-accent selection:text-white overflow-x-hidden">
 
   <!-- 0. 頂部多主機切換導覽（Top Fleet Switcher） -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-line">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
-      <a href="#top" class="font-mono text-xs tracking-[0.12em] uppercase text-ink hover:text-accent transition-colors whitespace-nowrap">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-2.5 md:py-0 md:h-14 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-4 min-w-0">
+      <a href="#top" class="font-mono text-xs tracking-[0.12em] uppercase text-ink hover:text-accent transition-colors whitespace-nowrap self-start md:self-auto">
         HARDWARE FLEET ARCHIVE
       </a>
 
-      <!-- 機器切換按鈕 -->
-      <nav aria-label="主機切換導覽" class="flex items-center gap-2 sm:gap-3" role="tablist">
+      <!-- 機器切換按鈕（手機版支援隱藏捲軸橫向滑動） -->
+      <nav aria-label="主機切換導覽" class="no-scrollbar flex items-center gap-2 sm:gap-2.5 overflow-x-auto -mx-5 px-5 md:mx-0 md:px-0 pb-0.5 md:pb-0" role="tablist">
         <button
           type="button"
           role="tab"
           aria-selected="true"
           data-machine="shibing"
-          class="fleet-tab px-2.5 sm:px-3 py-1 font-mono text-[11px] sm:text-xs border border-ink bg-ink text-paper rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+          class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-ink bg-ink text-paper rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
         >
           01 / 石並
         </button>
@@ -171,7 +171,7 @@
           role="tab"
           aria-selected="false"
           data-machine="feihan"
-          class="fleet-tab px-2.5 sm:px-3 py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+          class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
         >
           02 / 飛漢
         </button>
@@ -180,7 +180,7 @@
           role="tab"
           aria-selected="false"
           data-machine="aipi"
-          class="fleet-tab px-2.5 sm:px-3 py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+          class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
         >
           03 / 唉皮
         </button>
@@ -189,7 +189,7 @@
           role="tab"
           aria-selected="false"
           data-machine="mieba"
-          class="fleet-tab px-2.5 sm:px-3 py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+          class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
         >
           04 / 滅霸
         </button>
@@ -198,7 +198,7 @@
           role="tab"
           aria-selected="false"
           data-machine="weishi"
-          class="fleet-tab px-2.5 sm:px-3 py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+          class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
         >
           05 / 微時
         </button>
@@ -209,7 +209,7 @@
   <main id="top" class="max-w-6xl mx-auto px-5 sm:px-8">
 
     <!-- 1. 總覽式大標題 + 當前主機 Hero 區 -->
-    <section class="pt-12 sm:pt-16 md:pt-20 pb-10 sm:pb-14 border-b border-line">
+    <section class="pt-10 sm:pt-16 md:pt-20 pb-10 sm:pb-14 border-b border-line">
       <!-- 全站大標題 -->
       <div class="pb-8 sm:pb-10 border-b border-line flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
@@ -226,20 +226,20 @@
       </div>
 
       <!-- 當前選擇的主機封面資訊 -->
-      <div id="hero-machine-panel" class="pt-8 sm:pt-10 panel-enter">
+      <div id="hero-machine-panel" class="pt-8 sm:pt-10 panel-enter min-w-0">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
-          <div class="lg:col-span-8">
-            <p id="hero-lineage" class="font-mono text-[11px] tracking-[0.12em] uppercase text-muted mb-3">
+          <div class="lg:col-span-8 min-w-0">
+            <p id="hero-lineage" class="font-mono text-[11px] tracking-[0.12em] uppercase text-muted mb-3 break-words">
               ARCHIVE 01 · 海賊王 &gt; 海賊 &gt; 石並
             </p>
-            <h2 id="hero-name" class="text-5xl sm:text-7xl font-bold tracking-tight text-ink leading-none">
+            <h2 id="hero-name" class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-ink leading-none">
               石並
             </h2>
-            <p id="hero-sub" class="mt-3 sm:mt-4 text-base sm:text-lg text-muted font-normal tracking-tight">
+            <p id="hero-sub" class="mt-3 sm:mt-4 text-sm sm:text-lg text-muted font-normal tracking-tight leading-relaxed break-words">
               原：海賊王 <span class="text-line mx-1.5">/</span> 一台老主機的十四年進化誌
             </p>
           </div>
-          <div class="lg:col-span-4 lg:pb-1">
+          <div class="lg:col-span-4 lg:pb-1 min-w-0">
             <p id="hero-desc" class="text-sm leading-relaxed text-muted">
               從 2012 年大學時期的戰友，歷經顯示卡燒毀、主機板更換、除錯與小型化重塑，最終蛻變為現代化文書影音機的完整紀錄。
             </p>
@@ -248,51 +248,52 @@
 
         <!-- 底部極簡數據欄 -->
         <div class="mt-10 sm:mt-12 pt-6 border-t border-line grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div class="sm:border-r sm:border-line sm:pr-6">
+          <div class="sm:border-r sm:border-line sm:pr-6 min-w-0">
             <p class="font-mono text-[11px] tracking-wider text-muted uppercase mb-1.5" id="hero-span-label">總跨度</p>
             <p id="hero-span-val" class="font-mono text-base sm:text-lg font-medium text-ink tabular-nums">2012 — 2026</p>
             <p id="hero-span-sub" class="text-xs text-muted mt-1">橫跨 14 年服役紀錄</p>
           </div>
-          <div class="sm:border-r sm:border-line sm:pr-6">
+          <div class="sm:border-r sm:border-line sm:pr-6 min-w-0">
             <p class="font-mono text-[11px] tracking-wider text-muted uppercase mb-1.5">總投入升級費</p>
             <p id="hero-cost-val" class="font-mono text-base sm:text-lg font-medium text-accent tabular-nums">NT$ 4,293</p>
-            <p id="hero-cost-sub" class="font-mono text-[11px] text-muted mt-1 tabular-nums">1.0 $620 + 1.5 $1,699 + 2.0 $1,974</p>
+            <p id="hero-cost-sub" class="font-mono text-[11px] text-muted mt-1 tabular-nums break-words">1.0 $620 + 1.5 $1,699 + 2.0 $1,974</p>
           </div>
-          <div>
+          <div class="min-w-0">
             <p class="font-mono text-[11px] tracking-wider text-muted uppercase mb-1.5">關鍵蛻變</p>
-            <p id="hero-shift-val" class="font-mono text-[13px] sm:text-sm font-medium text-ink leading-snug">
+            <p id="hero-shift-val" class="font-mono text-[13px] sm:text-sm font-medium text-ink leading-snug break-words">
               i5-2400 → Xeon E3-1270 v2
             </p>
-            <p id="hero-shift-sub" class="font-mono text-[11px] text-muted mt-1">1333 → 1600 MHz / 全塔 → 迷你 M-ATX</p>
+            <p id="hero-shift-sub" class="font-mono text-[11px] text-muted mt-1 break-words">1333 → 1600 MHz / 全塔 → 迷你 M-ATX</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 2. 互動式版本時間軸（核心互動區） -->
-    <section id="timeline" class="py-12 sm:py-16 border-b border-line scroll-mt-14">
+    <section id="timeline" class="py-12 sm:py-16 border-b border-line scroll-mt-24 md:scroll-mt-14">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-muted mb-2">01 / EVOLUTION TIMELINE</p>
           <h3 class="text-2xl sm:text-3xl font-medium tracking-tight text-ink">進化時間軸</h3>
         </div>
         <p class="font-mono text-[11px] text-muted flex items-center gap-2">
-          <span class="inline-block w-2 h-2 bg-accent"></span>
-          <span>支援鍵盤 <kbd class="px-1.5 py-0.5 border border-line bg-surface text-ink rounded-[1px]">←</kbd> <kbd class="px-1.5 py-0.5 border border-line bg-surface text-ink rounded-[1px]">→</kbd> 鍵切換版本</span>
+          <span class="inline-block w-2 h-2 bg-accent shrink-0"></span>
+          <span class="hidden sm:inline">支援鍵盤 <kbd class="px-1.5 py-0.5 border border-line bg-surface text-ink rounded-[1px]">←</kbd> <kbd class="px-1.5 py-0.5 border border-line bg-surface text-ink rounded-[1px]">→</kbd> 鍵切換版本</span>
+          <span class="sm:hidden">左右滑動時間軸切換版本</span>
         </p>
       </div>
 
       <!-- 水平版本切換列（JS 動態生成，含左右雜誌感漸層遮罩） -->
-      <div class="relative border-b border-line -mx-5 sm:mx-0">
+      <div class="relative border-b border-line -mx-5 sm:mx-0 overflow-hidden">
         <div id="timeline-fade-left" class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-14 bg-gradient-to-r from-paper via-paper/80 to-transparent z-10 opacity-0 transition-opacity duration-300"></div>
         <div id="timeline-tabs" role="tablist" aria-label="硬體升級版本" class="no-scrollbar flex overflow-x-auto overflow-y-hidden gap-6 sm:gap-10 pb-0 px-5 sm:px-0"></div>
         <div id="timeline-fade-right" class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-14 bg-gradient-to-l from-paper via-paper/80 to-transparent z-10 opacity-0 transition-opacity duration-300"></div>
       </div>
 
       <!-- 動態渲染雙欄內容 -->
-      <div id="timeline-panel" class="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 panel-enter">
+      <div id="timeline-panel" class="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 panel-enter min-w-0">
         <!-- 左欄：硬體配置表 -->
-        <div class="lg:col-span-7">
+        <div class="lg:col-span-7 min-w-0">
           <div class="flex items-center justify-between pb-3 border-b border-ink">
             <span class="font-mono text-xs uppercase tracking-wider text-ink">硬體規格清單</span>
             <div class="flex items-center gap-4 font-mono text-[11px] text-muted">
@@ -388,8 +389,9 @@
         </div>
       </div>
 
-      <div class="overflow-x-auto -mx-5 px-5 sm:mx-0 sm:px-0">
-        <table class="w-full min-w-[680px] border-collapse text-left">
+      <!-- 桌面版：表格呈現 -->
+      <div class="hidden md:block overflow-x-auto">
+        <table class="w-full border-collapse text-left">
           <thead>
             <tr class="border-t border-b border-ink font-mono text-[11px] uppercase tracking-wider text-muted">
               <th class="py-3 pr-4 font-medium w-[15%]">硬體項目</th>
@@ -401,10 +403,13 @@
           <tbody id="diff-tbody" class="divide-y divide-line border-b border-line text-sm"></tbody>
         </table>
       </div>
+
+      <!-- 手機版：卡片堆疊列表呈現（免水平捲動） -->
+      <div id="diff-cards" class="md:hidden border-t border-ink divide-y divide-line border-b border-line"></div>
     </section>
 
     <!-- 5. 預算結構視覺化 -->
-    <section id="budget" class="py-12 sm:py-16 scroll-mt-14">
+    <section id="budget" class="py-12 sm:py-16 scroll-mt-24 md:scroll-mt-14">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
           <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-muted mb-2">04 / BUDGET BREAKDOWN</p>
@@ -417,7 +422,7 @@
       </div>
 
       <div class="flex items-center justify-between gap-4 mb-3 font-mono text-xs text-muted min-h-[1.25rem]">
-        <span id="budget-hover-label">滑鼠移至下方色塊檢視各類別佔比</span>
+        <span id="budget-hover-label">移入或點擊下方色塊檢視各類別佔比</span>
         <span id="budget-hover-value" class="text-ink tabular-nums font-medium shrink-0"></span>
       </div>
 
@@ -1650,6 +1655,7 @@
     const versionIndicator = document.getElementById('version-indicator');
     const accordionContainer = document.getElementById('accordion-container');
     const diffTbody = document.getElementById('diff-tbody');
+    const diffCards = document.getElementById('diff-cards');
     const filterAllBtn = document.getElementById('filter-all');
     const filterChangedBtn = document.getElementById('filter-changed');
     const budgetBar = document.getElementById('budget-bar');
@@ -1693,12 +1699,20 @@
         btn.classList.toggle('text-muted', !active);
         btn.classList.toggle('hover:text-ink', !active);
         btn.classList.toggle('hover:border-ink', !active);
+        if (active) {
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
       });
 
-      // 更新 Hero
+      // 更新 Hero 區資訊
+      replayEnter(heroPanel);
       document.getElementById('hero-lineage').textContent = m.lineage;
       document.getElementById('hero-name').textContent = m.name;
-      document.getElementById('hero-sub').textContent = m.sub;
+      const subParts = m.sub.split(' / ');
+      document.getElementById('hero-sub').innerHTML =
+        subParts.length > 1
+          ? `${subParts[0]} <span class="text-line mx-1.5">/</span> ${subParts.slice(1).join(' / ')}`
+          : m.sub;
       document.getElementById('hero-desc').textContent = m.desc;
       document.getElementById('hero-span-label').textContent = m.spanLabel;
       document.getElementById('hero-span-val').textContent = m.spanVal;
@@ -1707,9 +1721,8 @@
       document.getElementById('hero-cost-sub').textContent = m.costSub;
       document.getElementById('hero-shift-val').textContent = m.shiftVal;
       document.getElementById('hero-shift-sub').textContent = m.shiftSub;
-      replayEnter(heroPanel);
 
-      // 生成時間軸 Tab
+      // 更新時間軸標籤
       timelineTabsEl.innerHTML = m.versions
         .map(
           (v, idx) => `
@@ -1717,11 +1730,11 @@
             type="button"
             role="tab"
             aria-selected="${idx === 0 ? 'true' : 'false'}"
-            data-version="${idx}"
-            class="timeline-tab pb-3.5 text-left shrink-0 cursor-pointer focus:outline-none ${idx === 0 ? 'text-ink font-medium' : 'text-muted hover:text-ink'}"
+            data-index="${idx}"
+            class="timeline-tab shrink-0 text-left pb-3.5 cursor-pointer ${idx === 0 ? 'text-ink' : 'text-muted hover:text-ink'}"
           >
-            <span class="font-mono text-[11px] block mb-0.5 tabular-nums ${idx === 0 ? 'text-accent' : ''}">v${v.id}</span>
-            <span class="text-sm whitespace-nowrap">${v.shortLabel}</span>
+            <span class="block font-mono text-[11px] uppercase tracking-wider mb-0.5 tabular-nums">v${v.id}</span>
+            <span class="block text-sm font-medium whitespace-nowrap">${v.shortLabel}</span>
           </button>
         `
         )
@@ -1729,29 +1742,30 @@
 
       timelineTabsEl.querySelectorAll('.timeline-tab').forEach((tab) => {
         tab.addEventListener('click', () => {
-          renderVersion(parseInt(tab.dataset.version, 10));
+          renderVersion(Number(tab.dataset.index));
         });
       });
 
-      renderVersion(0);
-      requestAnimationFrame(updateTimelineFades);
-
-      // 渲染施工實錄 Accordion
+      // 更新施工實錄手風琴
       document.getElementById('notes-intro').textContent = m.notesIntro;
       accordionContainer.innerHTML = m.episodes
         .map(
           (ep, idx) => `
           <div class="accordion-item border-b border-line" data-open="${idx === 0 ? 'true' : 'false'}">
-            <button type="button" class="accordion-trigger w-full py-5 flex items-start justify-between gap-4 text-left cursor-pointer group focus:outline-none">
+            <button
+              type="button"
+              class="w-full py-5 flex items-start justify-between gap-4 text-left cursor-pointer group"
+              aria-expanded="${idx === 0 ? 'true' : 'false'}"
+            >
               <div>
-                <span class="font-mono text-[11px] ${idx === 0 ? 'text-accent' : 'text-muted'} tracking-wider block mb-1">${ep.code}</span>
-                <span class="text-base sm:text-lg font-medium text-ink group-hover:text-accent transition-colors">${ep.title}</span>
+                <p class="font-mono text-[11px] tracking-wider text-accent uppercase mb-1">${ep.code}</p>
+                <h4 class="text-base sm:text-lg font-medium text-ink group-hover:text-accent transition-colors leading-snug">${ep.title}</h4>
               </div>
-              <span class="accordion-icon font-mono text-xl text-muted leading-none mt-1 shrink-0">+</span>
+              <span class="accordion-icon shrink-0 font-mono text-xl leading-none text-muted group-hover:text-ink mt-1">+</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-inner">
-                <div class="pb-6 pr-2 sm:pr-8 text-sm leading-[1.9] text-muted space-y-3">
+                <div class="pb-6 space-y-3 text-sm leading-[1.85] text-muted">
                   ${ep.body.map((p) => `<p>${p}</p>`).join('')}
                 </div>
               </div>
@@ -1761,38 +1775,39 @@
         )
         .join('');
 
-      accordionContainer.querySelectorAll('.accordion-trigger').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const item = btn.closest('.accordion-item');
+      accordionContainer.querySelectorAll('.accordion-item').forEach((item) => {
+        const trigger = item.querySelector('button');
+        trigger.addEventListener('click', () => {
           const isOpen = item.getAttribute('data-open') === 'true';
           item.setAttribute('data-open', isOpen ? 'false' : 'true');
+          trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
         });
       });
 
-      // 渲染對比表
+      // 更新對比表表頭並渲染
       document.getElementById('diff-col-old').textContent = m.diffColOld;
       document.getElementById('diff-col-new').textContent = m.diffColNew;
       renderDiff();
 
       // 渲染預算結構
       renderBudget(m);
+
+      // 渲染第一個版本
+      renderVersion(0);
+      setTimeout(updateTimelineFades, 320);
     }
 
-    // 渲染單一版本時間軸內容
+    // 渲染單一版本內容
     function renderVersion(index) {
-      currentVersionIndex = index;
       const m = FLEET_DATA[currentMachineKey];
+      currentVersionIndex = index;
       const data = m.versions[index];
 
-      const tabs = timelineTabsEl.querySelectorAll('.timeline-tab');
-      tabs.forEach((tab, i) => {
-        const active = i === index;
+      timelineTabsEl.querySelectorAll('.timeline-tab').forEach((tab, idx) => {
+        const active = idx === index;
         tab.setAttribute('aria-selected', active ? 'true' : 'false');
         tab.classList.toggle('text-ink', active);
-        tab.classList.toggle('font-medium', active);
         tab.classList.toggle('text-muted', !active);
-        const verSpan = tab.querySelector('span:first-child');
-        verSpan.classList.toggle('text-accent', active);
         if (active) {
           tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         }
@@ -1815,18 +1830,17 @@
             ? `<span class="font-mono text-[11px] tabular-nums ${isChanged ? 'text-accent' : 'text-muted'}">${s.price}</span>`
             : '';
           const badgeHtml = badgeText
-            ? `<span class="font-mono text-[10px] tracking-wider px-1.5 py-0.5 border border-accent text-accent rounded-[1px]">${badgeText}</span>`
+            ? `<span class="font-mono text-[10px] tracking-wider px-1.5 py-0.5 border border-accent text-accent rounded-[1px] whitespace-nowrap">${badgeText}</span>`
             : '';
-
           return `
-            <div class="py-3 pr-2 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 items-baseline transition-colors ${rowBorder}">
-              <span class="sm:col-span-3 font-mono text-[11px] uppercase tracking-wide text-muted">${s.key}</span>
-              <div class="sm:col-span-9 flex flex-wrap items-baseline justify-between gap-2">
-                <span class="font-mono text-[13px] leading-snug ${textTone}">${s.val}</span>
-                <div class="flex items-center gap-2 shrink-0">
-                  ${badgeHtml}
-                  ${priceHtml}
-                </div>
+            <div class="py-3 ${rowBorder} flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 transition-colors">
+              <div class="flex items-baseline gap-3 min-w-0">
+                <span class="font-mono text-[11px] text-muted uppercase tracking-wider w-20 shrink-0">${s.key}</span>
+                <span class="text-sm ${textTone} break-words">${s.val}</span>
+              </div>
+              <div class="flex items-center gap-2 pl-[5.75rem] sm:pl-0 shrink-0">
+                ${badgeHtml}
+                ${priceHtml}
               </div>
             </div>
           `;
@@ -1835,16 +1849,19 @@
 
       noteDate.textContent = data.date;
       noteCost.textContent = data.cost;
-      noteTitle.textContent = `v${data.id} ${data.shortLabel}`;
+      noteTitle.textContent = `v${data.id} / ${data.shortLabel}`;
       noteBg.textContent = data.bg;
       noteLog.textContent = data.log;
 
-      versionIndicator.textContent = `0${index + 1} / 0${m.versions.length}`;
+      const total = m.versions.length;
+      const curNum = String(index + 1).padStart(2, '0');
+      const totNum = String(total).padStart(2, '0');
+      versionIndicator.textContent = `${curNum} / ${totNum}`;
       prevBtn.disabled = index === 0;
-      nextBtn.disabled = index === m.versions.length - 1;
+      nextBtn.disabled = index === total - 1;
     }
 
-    // 渲染新舊對比表
+    // 渲染新舊對比表（桌面表格 + 手機卡片雙軌 RWD）
     function renderDiff() {
       const m = FLEET_DATA[currentMachineKey];
       const rows = diffOnlyChanged ? m.diff.filter((d) => d.changed) : m.diff;
@@ -1864,13 +1881,44 @@
           `;
         })
         .join('');
+
+      diffCards.innerHTML = rows
+        .map((d) => {
+          const highlight = d.changed ? 'text-ink font-medium' : 'text-muted';
+          const dot = d.changed
+            ? '<span class="inline-block w-1.5 h-1.5 bg-accent mr-2 align-middle"></span>'
+            : '<span class="inline-block w-1.5 h-1.5 bg-line mr-2 align-middle"></span>';
+          const badge = d.changed
+            ? '<span class="font-mono text-[10px] tracking-wider px-1.5 py-0.5 border border-accent text-accent rounded-[1px]">已更換</span>'
+            : '<span class="font-mono text-[10px] tracking-wider text-muted">沿用</span>';
+          return `
+            <div class="py-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs text-ink font-medium">${dot}${d.item}</span>
+                ${badge}
+              </div>
+              <div class="grid grid-cols-1 gap-1.5 font-mono text-xs pl-3.5 border-l ${d.changed ? 'border-accent/60' : 'border-line'}">
+                <div>
+                  <span class="text-[10px] text-muted uppercase tracking-wider mr-1.5">原</span>
+                  <span class="text-muted break-words">${d.oldVal}</span>
+                </div>
+                <div>
+                  <span class="text-[10px] text-muted uppercase tracking-wider mr-1.5">新</span>
+                  <span class="${highlight} break-words">${d.newVal}</span>
+                </div>
+              </div>
+              <p class="text-xs text-muted leading-relaxed pl-3.5">${d.note}</p>
+            </div>
+          `;
+        })
+        .join('');
     }
 
     // 渲染預算結構長條圖與細項
     function renderBudget(m) {
       document.getElementById('budget-total').textContent = m.budgetTotal;
       document.getElementById('budget-footnote').textContent = m.budgetFootnote;
-      hoverLabel.textContent = '滑鼠移至下方色塊檢視各類別佔比';
+      hoverLabel.textContent = '移入或點擊下方色塊檢視各類別佔比';
       hoverValue.textContent = '100.0%';
 
       // 長條圖
@@ -1921,12 +1969,13 @@
 
       const segs = budgetBar.querySelectorAll('.budget-seg');
       const cards = budgetCards.querySelectorAll('.budget-card');
+      let lockedCat = null;
 
       function highlight(key) {
         if (!key) {
           segs.forEach((el) => el.classList.remove('dimmed'));
           cards.forEach((el) => el.classList.remove('opacity-35'));
-          hoverLabel.textContent = '滑鼠移至下方色塊檢視各類別佔比';
+          hoverLabel.textContent = '移入或點擊下方色塊檢視各類別佔比';
           hoverValue.textContent = '100.0%';
           return;
         }
@@ -1940,12 +1989,20 @@
       segs.forEach((el) => {
         el.addEventListener('mouseenter', () => highlight(el.dataset.cat));
         el.addEventListener('focus', () => highlight(el.dataset.cat));
-        el.addEventListener('mouseleave', () => highlight(null));
-        el.addEventListener('blur', () => highlight(null));
+        el.addEventListener('mouseleave', () => highlight(lockedCat));
+        el.addEventListener('blur', () => highlight(lockedCat));
+        el.addEventListener('click', () => {
+          lockedCat = lockedCat === el.dataset.cat ? null : el.dataset.cat;
+          highlight(lockedCat);
+        });
       });
       cards.forEach((el) => {
         el.addEventListener('mouseenter', () => highlight(el.dataset.cat));
-        el.addEventListener('mouseleave', () => highlight(null));
+        el.addEventListener('mouseleave', () => highlight(lockedCat));
+        el.addEventListener('click', () => {
+          lockedCat = lockedCat === el.dataset.cat ? null : el.dataset.cat;
+          highlight(lockedCat);
+        });
       });
     }
 
