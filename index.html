@@ -144,6 +144,15 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #9A9A94;
     }
+
+    /* 僅在支援精準滑鼠游標的裝置上啟用 Back to Top 按鈕的 hover 工業橘效果，避免手機黏滯懸停 */
+    @media (hover: hover) and (pointer: fine) {
+      #back-to-top-btn:hover {
+        background-color: #D94E28;
+        border-color: #D94E28;
+        color: #FFFFFF;
+      }
+    }
   </style>
 </head>
 <body class="selection:bg-accent selection:text-white overflow-x-hidden">
@@ -449,7 +458,7 @@
     id="back-to-top-btn"
     type="button"
     aria-label="回到頁面頂端"
-    class="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-30 w-10 h-10 flex items-center justify-center bg-paper/95 backdrop-blur-sm border border-ink/80 text-ink hover:bg-accent hover:border-accent hover:text-white rounded-[2px] shadow-sm opacity-0 pointer-events-none translate-y-2 transition-all duration-300 cursor-pointer"
+    class="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-30 w-10 h-10 flex items-center justify-center bg-paper/95 backdrop-blur-sm border border-ink/80 text-ink active:bg-accent active:border-accent active:text-white rounded-[2px] shadow-sm opacity-0 pointer-events-none translate-y-2 transition-all duration-300 cursor-pointer"
   >
     <span class="font-mono text-sm leading-none" aria-hidden="true">↑</span>
   </button>
@@ -2039,6 +2048,7 @@
 
     window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
     backToTopBtn.addEventListener('click', () => {
+      backToTopBtn.blur();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
