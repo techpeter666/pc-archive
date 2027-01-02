@@ -160,6 +160,26 @@
       border-color: #D94E28;
       color: #FFFFFF;
     }
+
+    /* 搜尋框展開平滑過渡 */
+    #search-box {
+      width: 28px;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+
+    #search-box.is-open {
+      width: 210px;
+      border-color: #1C1C1C;
+    }
+
+    @media (max-width: 767px) {
+      #search-box {
+        width: 30px;
+      }
+      #search-box.is-open {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body class="selection:bg-accent selection:text-white overflow-x-hidden">
@@ -167,58 +187,110 @@
   <!-- 0. 頂部多主機切換導覽（Top Fleet Switcher） -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-line">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-2.5 md:py-0 md:h-14 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-4 min-w-0">
-      <a href="#top" class="font-mono text-xs tracking-[0.12em] uppercase text-ink hover:text-accent transition-colors whitespace-nowrap self-start md:self-auto">
-        HARDWARE FLEET ARCHIVE
-      </a>
+      <div class="flex items-center justify-between gap-3 w-full md:w-auto min-w-0 relative">
+        <a id="header-brand" href="#top" class="font-mono text-xs tracking-[0.12em] uppercase text-ink hover:text-accent transition-colors whitespace-nowrap shrink-0">
+          HARDWARE FLEET ARCHIVE
+        </a>
 
-      <!-- 機器切換按鈕（手機版支援隱藏捲軸橫向滑動） -->
-      <nav aria-label="主機切換導覽" class="no-scrollbar flex items-center gap-2 sm:gap-2.5 overflow-x-auto -mx-5 px-5 md:mx-0 md:px-0 pb-0.5 md:pb-0" role="tablist">
+        <!-- 手機版搜尋容器（桌面版改由右側 nav 旁顯示） -->
+        <div id="search-mobile-slot" class="flex md:hidden items-center justify-end flex-1 min-w-0"></div>
+      </div>
+
+      <!-- 機器切換按鈕 + 桌面版搜尋按鈕（手機版支援隱藏捲軸橫向滑動） -->
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+        <nav aria-label="主機切換導覽" class="no-scrollbar flex items-center gap-2 sm:gap-2.5 overflow-x-auto -mx-5 px-5 md:mx-0 md:px-0 pb-0.5 md:pb-0 flex-1 md:flex-initial" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-machine="shibing"
+            class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-ink bg-ink text-paper rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            01 / 石並
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-machine="feihan"
+            class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            02 / 飛漢
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-machine="aipi"
+            class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            03 / 唉皮
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-machine="mieba"
+            class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            04 / 滅霸
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-machine="weishi"
+            class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            05 / 微時
+          </button>
+        </nav>
+
+        <!-- 桌面版搜尋容器 -->
+        <div id="search-desktop-slot" class="hidden md:flex items-center shrink-0"></div>
+      </div>
+    </div>
+
+    <!-- 共用可展開搜尋元件（JS 會依裝置寬度自動掛載到桌面或手機 slot） -->
+    <div id="search-wrapper" class="relative flex items-center">
+      <div
+        id="search-box"
+        class="h-[30px] md:h-[26px] flex items-center border border-line hover:border-ink bg-paper rounded-[2px] overflow-hidden"
+      >
         <button
+          id="search-toggle-btn"
           type="button"
-          role="tab"
-          aria-selected="true"
-          data-machine="shibing"
-          class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-ink bg-ink text-paper rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+          aria-label="搜尋全站硬體與筆記"
+          aria-expanded="false"
+          class="w-[28px] md:w-[26px] h-full shrink-0 flex items-center justify-center text-muted hover:text-ink transition-colors cursor-pointer"
         >
-          01 / 石並
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
         </button>
+        <input
+          id="search-input"
+          type="text"
+          autocomplete="off"
+          placeholder="搜尋型號、紀錄..."
+          class="w-full min-w-0 bg-transparent text-xs font-mono text-ink placeholder:text-muted/70 focus:outline-none pr-1 opacity-0 pointer-events-none transition-opacity duration-200"
+        />
         <button
+          id="search-clear-btn"
           type="button"
-          role="tab"
-          aria-selected="false"
-          data-machine="feihan"
-          class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+          aria-label="關閉搜尋"
+          class="w-6 h-full shrink-0 hidden items-center justify-center text-muted hover:text-accent transition-colors cursor-pointer font-mono text-xs leading-none"
         >
-          02 / 飛漢
+          ×
         </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-machine="aipi"
-          class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
-        >
-          03 / 唉皮
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-machine="mieba"
-          class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
-        >
-          04 / 滅霸
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-machine="weishi"
-          class="fleet-tab shrink-0 px-2.5 sm:px-3 py-1.5 md:py-1 font-mono text-[11px] sm:text-xs border border-line text-muted hover:text-ink hover:border-ink rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
-        >
-          05 / 微時
-        </button>
-      </nav>
+      </div>
+
+      <!-- 搜尋結果下拉面板 -->
+      <div
+        id="search-results"
+        class="hidden absolute right-0 top-[calc(100%+8px)] w-[min(90vw,360px)] max-h-[60vh] overflow-y-auto bg-paper border border-ink shadow-md rounded-[2px] z-50 divide-y divide-line"
+      ></div>
     </div>
   </header>
 
@@ -2127,6 +2199,238 @@
 
     filterAllBtn.addEventListener('click', () => setDiffFilter(false));
     filterChangedBtn.addEventListener('click', () => setDiffFilter(true));
+
+    // =========================================================================
+    // 全站即時搜尋功能（跨 5 台主機搜尋規格、版本手記與施工實錄）
+    // =========================================================================
+    const searchWrapper = document.getElementById('search-wrapper');
+    const searchDesktopSlot = document.getElementById('search-desktop-slot');
+    const searchMobileSlot = document.getElementById('search-mobile-slot');
+    const headerBrand = document.getElementById('header-brand');
+    const searchBox = document.getElementById('search-box');
+    const searchToggleBtn = document.getElementById('search-toggle-btn');
+    const searchInput = document.getElementById('search-input');
+    const searchClearBtn = document.getElementById('search-clear-btn');
+    const searchResultsEl = document.getElementById('search-results');
+
+    const MACHINE_LABELS = {
+      shibing: '01 / 石並',
+      feihan: '02 / 飛漢',
+      aipi: '03 / 唉皮',
+      mieba: '04 / 滅霸',
+      weishi: '05 / 微時',
+    };
+
+    let isSearchOpen = false;
+
+    // 依螢幕寬度動態將搜尋元件掛載到手機標題右側或桌面導覽列右側
+    function mountSearchSlot() {
+      const isDesktop = window.innerWidth >= 768;
+      if (isDesktop && searchWrapper.parentElement !== searchDesktopSlot) {
+        searchDesktopSlot.appendChild(searchWrapper);
+        headerBrand.classList.remove('hidden');
+      } else if (!isDesktop && searchWrapper.parentElement !== searchMobileSlot) {
+        searchMobileSlot.appendChild(searchWrapper);
+        if (isSearchOpen) headerBrand.classList.add('hidden');
+      }
+    }
+
+    function openSearch() {
+      isSearchOpen = true;
+      searchBox.classList.add('is-open');
+      searchToggleBtn.setAttribute('aria-expanded', 'true');
+      searchInput.classList.remove('opacity-0', 'pointer-events-none');
+      searchClearBtn.classList.remove('hidden');
+      searchClearBtn.classList.add('flex');
+      if (window.innerWidth < 768) {
+        headerBrand.classList.add('hidden');
+      }
+      setTimeout(() => searchInput.focus(), 80);
+    }
+
+    function closeSearch(clearValue = true) {
+      isSearchOpen = false;
+      searchBox.classList.remove('is-open');
+      searchToggleBtn.setAttribute('aria-expanded', 'false');
+      searchInput.classList.add('opacity-0', 'pointer-events-none');
+      searchClearBtn.classList.add('hidden');
+      searchClearBtn.classList.remove('flex');
+      searchResultsEl.classList.add('hidden');
+      headerBrand.classList.remove('hidden');
+      if (clearValue) {
+        searchInput.value = '';
+        searchResultsEl.innerHTML = '';
+      }
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightKeyword(text, query) {
+      if (!query) return text;
+      const re = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+      return text.replace(re, '<span class="text-accent font-medium">$1</span>');
+    }
+
+    function buildSnippet(text, query, maxLen = 68) {
+      const idx = text.toLowerCase().indexOf(query.toLowerCase());
+      if (idx === -1) return text.slice(0, maxLen) + (text.length > maxLen ? '...' : '');
+      const start = Math.max(0, idx - 18);
+      const end = Math.min(text.length, idx + query.length + 34);
+      return (start > 0 ? '...' : '') + text.slice(start, end) + (end < text.length ? '...' : '');
+    }
+
+    function runGlobalSearch(rawQuery) {
+      const query = rawQuery.trim();
+      if (!query) {
+        searchResultsEl.classList.add('hidden');
+        searchResultsEl.innerHTML = '';
+        return;
+      }
+
+      const q = query.toLowerCase();
+      const hits = [];
+
+      Object.values(FLEET_DATA).forEach((m) => {
+        // 1. 搜尋各版本規格與手記
+        m.versions.forEach((v, vIdx) => {
+          // 版本標題 / 背景 / 施工紀錄
+          const noteText = `${v.shortLabel} ${v.bg} ${v.log}`;
+          if (noteText.toLowerCase().includes(q)) {
+            hits.push({
+              machineKey: m.id,
+              machineLabel: MACHINE_LABELS[m.id] || m.name,
+              loc: `v${v.id} · ${v.shortLabel}`,
+              snippet: buildSnippet(v.log.toLowerCase().includes(q) ? v.log : v.bg.toLowerCase().includes(q) ? v.bg : v.shortLabel, query),
+              type: 'version',
+              versionIndex: vIdx,
+            });
+          }
+
+          // 規格清單
+          v.specs.forEach((s) => {
+            if (s.key.toLowerCase().includes(q) || s.val.toLowerCase().includes(q)) {
+              hits.push({
+                machineKey: m.id,
+                machineLabel: MACHINE_LABELS[m.id] || m.name,
+                loc: `v${v.id} · 規格 / ${s.key}`,
+                snippet: s.val,
+                type: 'version',
+                versionIndex: vIdx,
+              });
+            }
+          });
+        });
+
+        // 2. 搜尋施工實錄與除錯筆記
+        m.episodes.forEach((ep, epIdx) => {
+          const fullBody = `${ep.title} ${ep.body.join(' ')}`;
+          if (fullBody.toLowerCase().includes(q)) {
+            hits.push({
+              machineKey: m.id,
+              machineLabel: MACHINE_LABELS[m.id] || m.name,
+              loc: `${ep.code} · 施工實錄`,
+              snippet: buildSnippet(ep.title.toLowerCase().includes(q) ? ep.title : ep.body.join(' '), query),
+              type: 'episode',
+              episodeIndex: epIdx,
+            });
+          }
+        });
+      });
+
+      const limited = hits.slice(0, 24);
+      if (limited.length === 0) {
+        searchResultsEl.innerHTML = `
+          <div class="px-4 py-5 text-center font-mono text-xs text-muted">
+            找不到與「<span class="text-ink">${query}</span>」相符的紀錄
+          </div>
+        `;
+      } else {
+        searchResultsEl.innerHTML =
+          `<div class="px-3.5 py-2 bg-surface/70 font-mono text-[10px] tracking-wider uppercase text-muted flex justify-between">
+            <span>搜尋結果</span>
+            <span class="tabular-nums">${hits.length > 24 ? '顯示前 24 / ' + hits.length : hits.length} 筆</span>
+          </div>` +
+          limited
+            .map(
+              (item, idx) => `
+              <button
+                type="button"
+                data-hit-idx="${idx}"
+                class="w-full text-left px-3.5 py-2.5 hover:bg-surface/60 transition-colors cursor-pointer block"
+              >
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-mono text-[10px] tracking-wider text-ink font-medium">${item.machineLabel}</span>
+                  <span class="font-mono text-[10px] text-muted truncate">${item.loc}</span>
+                </div>
+                <p class="text-xs text-muted leading-snug break-words">${highlightKeyword(item.snippet, query)}</p>
+              </button>
+            `
+            )
+            .join('');
+
+        searchResultsEl.querySelectorAll('button[data-hit-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = limited[Number(btn.dataset.hitIdx)];
+            if (target.machineKey !== currentMachineKey) {
+              renderMachine(target.machineKey);
+            }
+            if (target.type === 'version') {
+              renderVersion(target.versionIndex);
+              document.getElementById('timeline').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (target.type === 'episode') {
+              const items = accordionContainer.querySelectorAll('.accordion-item');
+              const epEl = items[target.episodeIndex];
+              if (epEl) {
+                epEl.setAttribute('data-open', 'true');
+                epEl.querySelector('button').setAttribute('aria-expanded', 'true');
+              }
+              document.getElementById('notes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            closeSearch(false);
+          });
+        });
+      }
+
+      searchResultsEl.classList.remove('hidden');
+    }
+
+    searchToggleBtn.addEventListener('click', () => {
+      if (!isSearchOpen) {
+        openSearch();
+      } else {
+        searchInput.focus();
+      }
+    });
+
+    searchClearBtn.addEventListener('click', () => {
+      closeSearch(true);
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      runGlobalSearch(e.target.value);
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSearch(true);
+      }
+    });
+
+    // 點擊搜尋框以外區域時自動收合下拉面板
+    document.addEventListener('click', (e) => {
+      if (!searchWrapper.contains(e.target) && isSearchOpen) {
+        if (!searchInput.value.trim()) {
+          closeSearch(true);
+        } else {
+          searchResultsEl.classList.add('hidden');
+        }
+      }
+    });
+
+    window.addEventListener('resize', mountSearchSlot);
+    mountSearchSlot();
 
     // 初始化渲染 01 / 石並
     renderMachine('shibing');
